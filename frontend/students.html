@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students – RecordWise</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="flex">
+  <section class="flex-1 flex flex-col justify-center align-center" style="padding:3rem; width:100%; max-width:800px; margin:auto;">
+    <div class="card glass p-3">
+      <h1 class="text-center mb-3" style="font-size:2rem;">Students</h1>
+      <p class="text-center mb-3">List of student records (placeholder data).</p>
+      <table id="studentsTable" class="dynamic-table" data-per-page="5">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>District</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-filter-value="sample"><td>1001</td><td>Rahul Sharma</td><td>10</td><td>A</td><td>Mumbai</td></tr>
+          <tr data-filter-value="sample"><td>1002</td><td>Anita Patel</td><td>9</td><td>B</td><td>Pune</td></tr>
+          <tr data-filter-value="sample"><td>1003</td><td>Vikram Singh</td><td>11</td><td>C</td><td>Delhi</td></tr>
+          <tr data-filter-value="sample"><td>1004</td><td>Neha Gupta</td><td>12</td><td>A</td><td>Kolkata</td></tr>
+          <tr data-filter-value="sample"><td>1005</td><td>Arjun Rao</td><td>8</td><td>D</td><td>Chennai</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script src="js/app.js"></script>
+</body>
+</html>

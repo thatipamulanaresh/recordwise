@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome - RecordWise</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px -15px rgba(79, 70, 229, 0.2);
+        }
+        .tab-btn.active {
+            background-color: white;
+            color: #4f46e5;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .tab-btn {
+            color: #6b7280;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+    <div class="glass-card rounded-3xl p-8 sm:p-10 w-full max-w-md">
+        
+        <!-- Warning Banner for incorrect loading context -->
+        <div id="protocolWarning" class="hidden mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-sm font-medium shadow-sm">
+            <span class="font-bold text-amber-900 block mb-1">⚠️ Local File / Origin Detected!</span>
+            You are viewing this file directly from disk or a custom port.
+            To connect to the backend APIs, please open this URL in your browser instead:<br>
+            <a href="http://127.0.0.1:8000/frontend/login.html" class="underline font-bold text-amber-900 block mt-2 hover:text-amber-700">http://127.0.0.1:8000/frontend/login.html</a>
+        </div>
+
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-gradient-to-tr from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-lg shadow-indigo-200">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 font-heading tracking-tight">RecordWise</h2>
+            <p class="text-sm text-gray-500 font-medium mt-1">Unified Student Record System</p>
+        </div>
+
+        <!-- Login Tabs -->
+    <div class="bg-gray-100/80 p-1 rounded-xl flex gap-1 mb-8 shadow-inner border border-gray-200/50">
+    <button id="tab-staff" onclick="switchTab('staff')" class="tab-btn active flex-1 py-2.5 px-4 rounded-lg font-bold text-sm text-center">Staff</button>
+    <button id="tab-admin" onclick="switchTab('admin')" class="tab-btn flex-1 py-2.5 px-4 rounded-lg font-bold text-sm text-center">Admin</button>
+    <button id="tab-healthpartner" onclick="switchTab('healthpartner')" class="tab-btn flex-1 py-2.5 px-4 rounded-lg font-bold text-sm text-center">Health Partner</button>
+</div>
+
+        <!-- Staff Login Form -->
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label for="email" class="block text-sm font-bold text-gray-700 mb-2 font-heading">Email</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+                    </div>
+                    <input type="email" id="email" name="email" required placeholder="admin@school.edu" class="pl-10 w-full border-gray-300 rounded-xl px-4 py-3 bg-white/50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm font-medium">
+                </div>
+            </div>
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label for="password" class="block text-sm font-bold text-gray-700 font-heading">Password</label>
+                    <a href="#" class="text-xs font-semibold text-indigo-600 hover:text-indigo-500">Forgot?</a>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <input type="password" id="password" name="password" required placeholder="••••••••" class="pl-10 w-full border-gray-300 rounded-xl px-4 py-3 bg-white/50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm font-medium">
+                </div>
+            </div>
+            <div class="flex items-center">
+                <input id="remember" name="remember" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                <label for="remember" class="ml-2 block text-sm text-gray-700 font-medium">
+                    Remember me
+                </label>
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-gray-800 to-gray-900 text-white font-bold py-3 rounded-xl hover:from-gray-900 hover:to-black transition shadow-md hover:shadow-lg hover:-translate-y-0.5 font-heading">
+                Access Dashboard
+            </button>
+        </form>
+
+        <div id="errorMsg" class="bg-red-50 text-red-700 border border-red-200 mt-6 hidden text-sm font-semibold text-center p-3 rounded-xl shadow-sm"></div>
+    </div>
+
+    <script>
+        const BASE_URL = 'http://127.0.0.1:8000';
+        // Show warning and redirect if opened via file:// protocol
+        if (window.location.protocol === 'file:') {
+            document.getElementById('protocolWarning').classList.remove('hidden');
+            // Auto-redirect to served URL
+            setTimeout(() => {
+                window.location.href = 'http://127.0.0.1:8000/frontend/login.html';
+            }, 2000);
+        }
+
+        // Tab Switching Logic
+        let currentType = 'staff';
+        function switchTab(type) {
+            // Update current login type
+            currentType = type;
+            // Reset error message
+            document.getElementById('errorMsg').classList.add('hidden');
+            // Update active tab styling
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-${type}`).classList.add('active');
+            // Show the single shared form (already visible) – hide logic removed as we use one form for all roles
+        }
+
+        // Shared Login Logic
+        async function handleLogin(e) {
+            e.preventDefault();
+            const form = e.target;
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.classList.add('hidden');
+
+            // Payload for selected role
+            const payload = {
+                login_type: currentType,
+                email: form.email.value,
+                password: form.password.value,
+                remember: form.remember.checked
+            };
+
+            
+            // Disable the submit button while loading
+            const submitBtn = document.querySelector('#loginForm button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+
+            try {
+                // get CSRF cookie
+                await fetch(`${BASE_URL}/sanctum/csrf-cookie`, {method:'GET', credentials:'include'});
+                
+                let csrfToken = '';
+                const cookieMatch = document.cookie.split('; ').find(row => row.startsWith('XSRF-TOKEN='));
+                if (cookieMatch) {
+                    csrfToken = decodeURIComponent(cookieMatch.split('=')[1]);
+                }
+                
+                const response = await fetch(`${BASE_URL}/login`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 
+                        'Content-Type': 'application/json', 
+                        'Accept': 'application/json', 
+                        'X-XSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    // Expect backend to return a redirect URL
+                    window.location.href = data.redirect || '/dashboard';
+                } else {
+                    const data = await response.json();
+                    if(data.errors) {
+                        const firstError = Object.values(data.errors)[0][0];
+                        errorMsg.textContent = firstError;
+                    } else {
+                        errorMsg.textContent = data.message || 'Login failed';
+                    }
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.textContent = 'A connection or client error occurred. Please check if the server is running.';
+                errorMsg.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+    </script>
+</body>
+</html>
