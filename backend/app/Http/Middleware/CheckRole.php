@@ -19,9 +19,12 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, string $roles)
     {
-        \Log::info('CheckRole: Auth::check=' . (\Auth::check() ? 'true' : 'false') . ', user_id=' . (\Auth::id() ?? 'null') . ', role=' . (\Auth::check() ? \Auth::user()->role : 'null'));
         if (!\Auth::check()) {
             abort(403, 'Unauthorized.');
+        }
+        // Super admin bypass
+        if (Auth::user()->isSuperAdmin()) {
+            return $next($request);
         }
 
         $allowed = array_map('trim', explode(',', $roles));

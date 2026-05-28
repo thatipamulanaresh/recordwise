@@ -35,7 +35,10 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->registerPolicies();
+        foreach ($this->policies as $model => $policy) {
+            Gate::policy($model, $policy);
+        }
+        
         // Optionally, a global before check could be added here.
         Gate::before(function (User $user, $ability) {
             // Super admins bypass all checks

@@ -85,7 +85,14 @@ class LoginController extends Controller
                 ]);
             }
 
-            return $this->redirectUserByRole($user, $request);
+            // Successful login – regenerate session
+            $request->session()->regenerate();
+            // Return JSON for SPA requests, otherwise normal redirect (sets cookie)
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json(['redirect' => route('admin.dashboard')]);
+            }
+            return redirect()->intended(route('admin.dashboard'));
+
         }
 
         if ($request->wantsJson() || $request->ajax()) {

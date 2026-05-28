@@ -43,10 +43,15 @@ class StudentController extends Controller
     /** Show a student */
     public function show($id)
     {
-        $student = Student::findOrFail($id);
-        $this->authorize('view', $student);
-        return Response::json($student);
+        $student = Student::with(['healthRecords', 'academicRecords', 'remarks'])->findOrFail($id);
+
+        if (request()->is('api/*') || request()->wantsJson()) {
+            return Response::json($student);
+        }
+
+        return view('admin.students.show', compact('student'));
     }
+
 
     /** Show create form (placeholder) */
     public function create()

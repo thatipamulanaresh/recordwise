@@ -22,7 +22,7 @@ class RoleMiddleware
         }
 
         if (!in_array($user->role, $roles)) {
-            abort(403, 'Unauthorized. Access is restricted.');
+            abort(403, 'Unauthorized.');
         }
 
         return $next($request);

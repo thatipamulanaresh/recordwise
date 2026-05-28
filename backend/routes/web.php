@@ -25,7 +25,7 @@ Route::get('/student/login', [LoginController::class, 'showForm'])->name('studen
 Route::post('/student/login', [LoginController::class, 'login'])->middleware('throttle:10,1');
 
 // 2. Admin and School Staff Routes
-Route::middleware(['auth', 'role:school_admin,admin,health_partner,teacher'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:school_admin,admin,health_partner,teacher,student_viewer'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/students', [StudentController::class, 'index'])->name('students.index');
     

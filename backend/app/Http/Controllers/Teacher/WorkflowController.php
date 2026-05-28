@@ -13,7 +13,7 @@ class WorkflowController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['auth:sanctum', 'role:teacher']);
+        $this->middleware(['auth', 'role:teacher']);
     }
 
     /**

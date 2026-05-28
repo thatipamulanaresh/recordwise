@@ -13,7 +13,7 @@ class DashboardController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['auth:sanctum', 'role:school_admin,admin,teacher,health_partner']);
+        $this->middleware(['auth', 'role:school_admin,admin,teacher,health_partner']);
     }
 
     /**
