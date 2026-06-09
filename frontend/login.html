@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Welcome - RecordWise</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background: linear-gradient(135deg, #f5f7ff 0%, #e0e7ff 100%);
             min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         h1, h2, h3, h4, .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -20,114 +24,181 @@
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.5);
             box-shadow: 0 15px 35px -15px rgba(79, 70, 229, 0.2);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 450px;
         }
-        .tab-btn.active {
+        .nav-pills .nav-link {
+            color: #6b7280;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .nav-pills .nav-link.active {
             background-color: white;
             color: #4f46e5;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
-        .tab-btn {
-            color: #6b7280;
-            background: transparent;
-            transition: all 0.3s ease;
+        .nav-pills {
+            background: rgba(243, 244, 246, 0.8);
+            padding: 0.25rem;
+            border-radius: 0.75rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #1f2937, #111827);
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, #111827, #000000);
+        }
+        .form-control {
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 1px solid #d1d5db;
+        }
+        .form-control:focus {
+            background-color: #fff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+        }
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(to top right, #6366f1, #7c3aed);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+        #alertContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+            min-width: 300px;
         }
     </style>
 </head>
-<body class="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
-    <div class="glass-card rounded-3xl p-8 sm:p-10 w-full max-w-md">
-        
+<body>
+
+    <div id="alertContainer"></div>
+
+    <div class="glass-card">
         <!-- Warning Banner for incorrect loading context -->
-        <div id="protocolWarning" class="hidden mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-sm font-medium shadow-sm">
-            <span class="font-bold text-amber-900 block mb-1">⚠️ Local File / Origin Detected!</span>
-            You are viewing this file directly from disk or a custom port.
-            To connect to the backend APIs, please open this URL in your browser instead:<br>
-            <a href="http://127.0.0.1:8000/frontend/login.html" class="underline font-bold text-amber-900 block mt-2 hover:text-amber-700">http://127.0.0.1:8000/frontend/login.html</a>
+        <div id="protocolWarning" class="alert alert-warning d-none" role="alert">
+            <h6 class="alert-heading fw-bold">⚠️ Local File / Origin Detected!</h6>
+            <p class="mb-0 small">You are viewing this file directly from disk. To connect to the backend APIs, please open the proper URL instead.</p>
         </div>
 
-        <div class="text-center mb-8">
-            <div class="w-16 h-16 bg-gradient-to-tr from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-lg shadow-indigo-200">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        <div class="text-center mb-4">
+            <div class="icon-box">
+                <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
             </div>
-            <h2 class="text-3xl font-extrabold text-gray-900 font-heading tracking-tight">RecordWise</h2>
-            <p class="text-sm text-gray-500 font-medium mt-1">Unified Student Record System</p>
+            <h2 class="fw-bolder font-heading text-dark">RecordWise</h2>
+            <p class="text-muted small fw-medium">Unified Student Record System</p>
         </div>
 
         <!-- Login Tabs -->
-    <div class="bg-gray-100/80 p-1 rounded-xl flex gap-1 mb-8 shadow-inner border border-gray-200/50">
-    <button id="tab-staff" onclick="switchTab('staff')" class="tab-btn active flex-1 py-2.5 px-4 rounded-lg font-bold text-sm text-center">Staff</button>
-    <button id="tab-admin" onclick="switchTab('admin')" class="tab-btn flex-1 py-2.5 px-4 rounded-lg font-bold text-sm text-center">Admin</button>
-    <button id="tab-healthpartner" onclick="switchTab('healthpartner')" class="tab-btn flex-1 py-2.5 px-4 rounded-lg font-bold text-sm text-center">Health Partner</button>
-</div>
+        <ul class="nav nav-pills nav-fill mb-4" id="loginTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="staff-tab" data-bs-toggle="tab" data-bs-target="#login-form-container" type="button" role="tab" onclick="currentType='staff'">Staff</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="admin-tab" data-bs-toggle="tab" data-bs-target="#login-form-container" type="button" role="tab" onclick="currentType='admin'">Admin</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="health-tab" data-bs-toggle="tab" data-bs-target="#login-form-container" type="button" role="tab" onclick="currentType='health_partner'">Health Partner</button>
+            </li>
+        </ul>
 
-        <!-- Staff Login Form -->
-        <form id="loginForm" class="space-y-6">
-            <div>
-                <label for="email" class="block text-sm font-bold text-gray-700 mb-2 font-heading">Email</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+        <div class="tab-content" id="loginTabContent">
+            <div class="tab-pane fade show active" id="login-form-container" role="tabpanel">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold font-heading">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="admin@school.edu" required>
                     </div>
-                    <input type="email" id="email" name="email" required placeholder="admin@school.edu" class="pl-10 w-full border-gray-300 rounded-xl px-4 py-3 bg-white/50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm font-medium">
-                </div>
-            </div>
-            <div>
-                <div class="flex justify-between items-center mb-2">
-                    <label for="password" class="block text-sm font-bold text-gray-700 font-heading">Password</label>
-                    <a href="#" class="text-xs font-semibold text-indigo-600 hover:text-indigo-500">Forgot?</a>
-                </div>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="password" class="form-label fw-bold font-heading mb-0">Password</label>
+                            <a href="#" class="text-decoration-none small fw-semibold" style="color: #4f46e5;">Forgot?</a>
+                        </div>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
                     </div>
-                    <input type="password" id="password" name="password" required placeholder="••••••••" class="pl-10 w-full border-gray-300 rounded-xl px-4 py-3 bg-white/50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm font-medium">
-                </div>
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                        <label class="form-check-label small fw-medium" for="remember">Remember me</label>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary w-100 font-heading">Access Dashboard</button>
+                </form>
             </div>
-            <div class="flex items-center">
-                <input id="remember" name="remember" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
-                <label for="remember" class="ml-2 block text-sm text-gray-700 font-medium">
-                    Remember me
-                </label>
-            </div>
-            <button type="submit" class="w-full bg-gradient-to-r from-gray-800 to-gray-900 text-white font-bold py-3 rounded-xl hover:from-gray-900 hover:to-black transition shadow-md hover:shadow-lg hover:-translate-y-0.5 font-heading">
-                Access Dashboard
-            </button>
-        </form>
-
-        <div id="errorMsg" class="bg-red-50 text-red-700 border border-red-200 mt-6 hidden text-sm font-semibold text-center p-3 rounded-xl shadow-sm"></div>
+        </div>
     </div>
 
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Config and API Service -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+
     <script>
-        const BASE_URL = 'http://127.0.0.1:8000';
-        // Show warning and redirect if opened via file:// protocol
+        // Warning if opened via file://
         if (window.location.protocol === 'file:') {
-            document.getElementById('protocolWarning').classList.remove('hidden');
-            // Auto-redirect to served URL
-            setTimeout(() => {
-                window.location.href = 'http://127.0.0.1:8000/frontend/login.html';
-            }, 2000);
+            document.getElementById('protocolWarning').classList.remove('d-none');
         }
 
-        // Tab Switching Logic
         let currentType = 'staff';
-        function switchTab(type) {
-            // Update current login type
-            currentType = type;
-            // Reset error message
-            document.getElementById('errorMsg').classList.add('hidden');
-            // Update active tab styling
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`tab-${type}`).classList.add('active');
-            // Show the single shared form (already visible) – hide logic removed as we use one form for all roles
+
+        // Listen for API errors to show Bootstrap alerts
+        window.addEventListener('api:error', (e) => {
+            showAlert(e.detail.message, 'danger');
+        });
+
+        function showAlert(message, type = 'danger') {
+            const container = document.getElementById('alertContainer');
+            const alertId = 'alert-' + Date.now();
+            const alertHtml = `
+                <div id="${alertId}" class="alert alert-${type} alert-dismissible fade show shadow-sm" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', alertHtml);
+
+            // Auto dismiss after 5 seconds
+            setTimeout(() => {
+                const alertEl = document.getElementById(alertId);
+                if (alertEl) {
+                    const bsAlert = new bootstrap.Alert(alertEl);
+                    bsAlert.close();
+                }
+            }, 5000);
         }
 
-        // Shared Login Logic
-        async function handleLogin(e) {
+        // Login Form Submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            
             const form = e.target;
-            const errorMsg = document.getElementById('errorMsg');
-            errorMsg.classList.add('hidden');
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Signing in...';
 
-            // Payload for selected role
             const payload = {
                 login_type: currentType,
                 email: form.email.value,
@@ -135,60 +206,21 @@
                 remember: form.remember.checked
             };
 
-            
-            // Disable the submit button while loading
-            const submitBtn = document.querySelector('#loginForm button[type="submit"]');
-            const originalText = submitBtn.textContent;
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Signing in...';
+            // Use the centralized ApiService
+            const response = await ApiService.post('/login', payload);
 
-            try {
-                // get CSRF cookie
-                await fetch(`${BASE_URL}/sanctum/csrf-cookie`, {method:'GET', credentials:'include'});
-                
-                let csrfToken = '';
-                const cookieMatch = document.cookie.split('; ').find(row => row.startsWith('XSRF-TOKEN='));
-                if (cookieMatch) {
-                    csrfToken = decodeURIComponent(cookieMatch.split('=')[1]);
-                }
-                
-                const response = await fetch(`${BASE_URL}/login`, {
-                    method: 'POST',
-                    credentials: 'include',
-                    headers: { 
-                        'Content-Type': 'application/json', 
-                        'Accept': 'application/json', 
-                        'X-XSRF-TOKEN': csrfToken
-                    },
-                    body: JSON.stringify(payload)
-                });
-                
-                if (response.ok) {
-                    const data = await response.json();
-                    // Expect backend to return a redirect URL
-                    window.location.href = data.redirect || '/dashboard';
-                } else {
-                    const data = await response.json();
-                    if(data.errors) {
-                        const firstError = Object.values(data.errors)[0][0];
-                        errorMsg.textContent = firstError;
-                    } else {
-                        errorMsg.textContent = data.message || 'Login failed';
-                    }
-                    errorMsg.classList.remove('hidden');
-                }
-            } catch (err) {
-                console.error(err);
-                errorMsg.textContent = 'A connection or client error occurred. Please check if the server is running.';
-                errorMsg.classList.remove('hidden');
-            } finally {
+            if (response.ok) {
+                showAlert('Login successful! Redirecting...', 'success');
+                // Redirect to the URL provided by the backend
+                setTimeout(() => {
+                    window.location.href = response.data.redirect || '/admin/dashboard';
+                }, 500);
+            } else {
+                // api.js already dispatched the api:error event to show the alert
                 submitBtn.disabled = false;
-                submitBtn.textContent = originalText;
+                submitBtn.innerHTML = originalText;
             }
-        }
-
-        
-        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        });
     </script>
 </body>
 </html>

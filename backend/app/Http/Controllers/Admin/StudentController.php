@@ -53,10 +53,10 @@ class StudentController extends Controller
     }
 
 
-    /** Show create form (placeholder) */
+    /** Show create form */
     public function create()
     {
-        return Response::json(['message' => 'Student create form placeholder']);
+        return view('admin.students.create');
     }
 
     /** Store new student */
@@ -68,20 +68,39 @@ class StudentController extends Controller
             'gender' => 'required|in:male,female,other',
             'class_grade' => 'required|string|max:10',
             'section' => 'nullable|string|max:5',
-            'school_id' => 'required|exists:schools,id',
-            // Additional fields as needed
+            'school_id' => 'nullable|exists:schools,id',
+            'guardian_name' => 'nullable|string|max:120',
+            'guardian_email' => 'nullable|email|max:120',
+            'guardian_phone' => 'nullable|string|max:20',
         ]);
 
-        // Generate unique student ID (DIST-SCH-YEAR-####) – simple placeholder using timestamp
-        $districtCode = 'DIST'; // placeholder, should be derived from school
+        if (empty($data['school_id'])) {
+            $data['school_id'] = auth()->user()->school_id;
+        }
+
+        // Generate unique student ID (DIST-SCH-YEAR-####)
+        $school = \App\Models\School::find($data['school_id']);
+        $districtCode = 'DIST';
         $schoolCode = 'SCH';
+        if ($school) {
+            $schoolCode = strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $school->name), 0, 3));
+            if ($school->district) {
+                $districtCode = strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $school->district->name), 0, 4));
+            }
+        }
         $year = date('Y');
-        $seq = str_pad(Student::count() + 1, 4, '0', STR_PAD_LEFT);
+        $seq = str_pad(Student::withoutGlobalScopes()->count() + 1, 4, '0', STR_PAD_LEFT);
         $data['unique_id'] = "{$districtCode}-{$schoolCode}-{$year}-{$seq}";
         $data['created_by'] = auth()->id();
 
         $student = Student::create($data);
-        return Response::json($student, 201);
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return Response::json($student, 201);
+        }
+
+        return redirect()->route('admin.students.show', $student->id)
+            ->with('success', 'Student registered successfully.');
     }
 }
 ?>
